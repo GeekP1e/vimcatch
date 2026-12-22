@@ -88,6 +88,9 @@ export function handleNormalMode(e) {
     const supportedCtrlKey = ctrlKey && !e.altKey && !e.metaKey && key === 'r' && !getReplacePending();
     if ((ctrlKey || e.altKey || e.metaKey) && !isEscapeKey(e) && !supportedCtrlKey) return;
 
+    // Keeps modifier keys out of recorded registers
+    if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(key)) return;
+
     // The character after r is literal, including digits and command keys.
     // Consume it before counts, search, macros, and dot-repeat.
     if (getReplacePending()) {
@@ -414,29 +417,29 @@ export function handleNormalMode(e) {
     const countBufferValue = getCountBuffer();
     const count = commandCount(countBufferValue);
     
-    // Movement
-    if (key === 'h') {
+    // Movement hjkl + Arrow keys for users with alt-layouts
+    if (key === 'h' || key === 'ArrowLeft') {
         addPracticedCommand('h_left');
         repeat(count, () => { 
             const currentCursor = getCursor();
             if (currentCursor.col > 0) setCursorCol(currentCursor.col - 1); 
         });
     }
-    if (key === 'l') {
+    if (key === 'l' || key === 'ArrowRight') {
         addPracticedCommand('l_right');
         repeat(count, () => { 
             const currentCursor = getCursor();
             if (currentCursor.col < content[currentCursor.row].length - 1) setCursorCol(currentCursor.col + 1); 
         });
     }
-    if (key === 'k') {
+    if (key === 'k' || key === 'ArrowUp') {
         addPracticedCommand('k_up');
         repeat(count, () => { 
             const currentCursor = getCursor();
             if (currentCursor.row > 0) setCursorRow(currentCursor.row - 1); 
         });
     }
-    if (key === 'j') {
+    if (key === 'j' || key === 'ArrowDown') {
         addPracticedCommand('j_down');
         repeat(count, () => { 
             const currentCursor = getCursor();
