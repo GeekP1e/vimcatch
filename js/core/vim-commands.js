@@ -304,9 +304,12 @@ export function handleNormalMode(e) {
 
     
     // Append to command history FIRST for compound command detection
-    if (key.length === 1 && key !== 'Shift' && key !== 'Control' && key !== 'Alt') {
-        appendCommandHistory(key);
-        appendCommandLog(key);
+    const commandKey = {
+        ArrowLeft: 'h', ArrowDown: 'j', ArrowUp: 'k', ArrowRight: 'l'
+    }[key] ?? key;
+    if (commandKey.length === 1) {
+        appendCommandHistory(commandKey);
+        appendCommandLog(commandKey);
     }
 
     // Get FRESH command history after updating it

@@ -77,3 +77,23 @@ describe.each(['NORMAL', 'v', 'V'])('counted arrow movement in %s', mode => {
         }
     });
 });
+
+describe.each(['d', 'g'])('arrow movement interrupts a pending %s command', prefix => {
+    beforeEach(() => {
+        state.resetGameState();
+        state.setContent(['abcdef', 'ghijkl', 'mnopqr']);
+        state.setCursor({ row: 1, col: 2 });
+    });
+
+    it.each([
+        ['ArrowLeft', 'h', { row: 1, col: 1 }],
+        ['ArrowRight', 'l', { row: 1, col: 3 }],
+        ['ArrowUp', 'k', { row: 0, col: 2 }],
+        ['ArrowDown', 'j', { row: 2, col: 2 }]
+    ])('does not join commands across %s', (key, motion, cursor) => {
+        replay([prefix, key, prefix]);
+        expect(state.getContent()).toEqual(['abcdef', 'ghijkl', 'mnopqr']);
+        expect(state.getCursor()).toEqual(cursor);
+        expect(state.getCommandHistory()).toBe(prefix + motion + prefix);
+    });
+});
