@@ -774,7 +774,7 @@ export function handleVisualMode(e) {
         clearCommandLog();
         return;
     }
-    if (!e.ctrlKey && (/^[0-9]$/.test(e.key) || ['h', 'j', 'k', 'l', 'w', 'b', 'e', '$', 'g', 'G', '%'].includes(e.key))) {
+    if (!e.ctrlKey && (/^[0-9]$/.test(e.key) || ['h', 'j', 'k', 'l', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'b', 'e', '$', 'g', 'G', '%'].includes(e.key))) {
         handleNormalMode(e);
     }
 }
